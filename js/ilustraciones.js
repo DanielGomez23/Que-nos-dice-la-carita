@@ -9,7 +9,7 @@ const LOOKS = {
   tomas:    {skin:'#F2C291', hair:'#2E2A28', style:'short',    shirt:'#2E9BFF'},
   lucas:    {skin:'#C68A5A', hair:'#1F1A17', brow:'#1F1A17', style:'spiky', shirt:'#22B573'},
   valentina:{skin:'#FFE3CC', hair:'#E8A93A', brow:'#A8742A', style:'long', shirt:'#FFB020'},
-  mateo:    {skin:'#8D5A3B', hair:'#1B1311', brow:'#1B1311', style:'curly', shirt:'#FF8A3D'},
+  mateo:    {skin:'#8D5A3B', hair:'#1B1311', brow:'#1B1311', style:'pigtails', shirt:'#FF8A3D'},  // Zamara
   pablo:    {skin:'#E9B48A', hair:'#8A4B24', brow:'#5A2E14', style:'short', shirt:'#7B5CFF'},
   andres:   {skin:'#A86F45', hair:'#231815', brow:'#231815', style:'spiky', shirt:'#F25C5C'},
   camila:   {skin:'#F6CDA8', hair:'#3B2416', style:'bun',  shirt:'#22B5A5'},
