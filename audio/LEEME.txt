@@ -1,0 +1,3 @@
+Aquí van las grabaciones con voz humana de Mimo (archivos .mp3 o .m4a).
+Los nombres exactos y las frases para leer están en ../GUION-DE-GRABACION.md
+Si falta una grabación, el juego usa la voz más natural del dispositivo.

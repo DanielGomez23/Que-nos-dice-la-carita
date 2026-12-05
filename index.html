@@ -31,12 +31,114 @@
   </h1>
   <p class="subtitle">¡Conviértete en un explorador de emociones!</p>
   <div class="hero" id="hero" aria-hidden="true"></div>
-  <div class="bubble home-bubble" id="homeBubble">¡Hola! Soy <b>Mimo</b> 👋 ¿Me acompañas a descubrir lo que dicen las caritas?</div>
+  <div class="bubble home-bubble" id="homeBubble">¡Hola! Soy <b>Mimo</b> 👋 ¿Me acompañas a descubrir lo que dicen las caritas?<br><button class="speak" id="btnSpeakHome">🔈 Escuchar a Mimo</button></div>
   <div class="home-buttons">
     <button class="btn btn-big btn-green" id="btnStart">▶ ¡COMENZAR!</button>
     <button class="btn btn-purple" id="btnHow">❓ ¿CÓMO SE JUEGA?</button>
   </div>
-  <button class="btn-small teacher-link" id="btnTeacher">📘 Para el docente</button>
+  <div class="home-links">
+    <button class="btn-small teacher-link" id="btnProjectInfo">ℹ️ Información del proyecto</button>
+  </div>
+</section>
+
+<!-- ================= INFORMACIÓN DEL PROYECTO ================= -->
+<section class="screen" id="projectInfo" aria-labelledby="piTitle">
+  <div class="nav-row"><button class="btn-small" id="btnPiBackTop">⬅ Volver al inicio</button></div>
+  <h2 class="screen-title" id="piTitle" tabindex="-1">Información del proyecto</h2>
+  <div class="wrap pi-wrap">
+    <div class="pi-hero card">
+      <div class="pi-mimo mimo-bob" id="piMimo"></div>
+      <div class="pi-hero-text">
+        <div class="pi-name">¿Qué dice tu carita?</div>
+        <div class="bubble pi-bubble">¡Hola! Soy <b>Mimo</b>. Te cuento de qué trata este juego. 🔍</div>
+        <div class="pi-faces" id="piFaces" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="pi-chips">
+      <div class="pi-chip" style="--c:#FF5F9E"><span class="pi-ico" aria-hidden="true">📚</span><span><small>Asignatura</small>Habilidades Comunicativas 1</span></div>
+      <div class="pi-chip" style="--c:#FF9230"><span class="pi-ico" aria-hidden="true">🧒</span><span><small>Público objetivo</small>Niños de 6 a 8 años</span></div>
+      <div class="pi-chip" style="--c:#2E9BFF"><span class="pi-ico" aria-hidden="true">🎮</span><span><small>Tipo de proyecto</small>Juego digital educativo e interactivo</span></div>
+      <div class="pi-chip" style="--c:#22B573"><span class="pi-ico" aria-hidden="true">👤</span><span><small>Modalidad</small>Juego individual</span></div>
+    </div>
+
+    <div class="pi-grid">
+      <article class="pi-card wide" style="--c:#7B5CFF;--bg:#F3EFFF">
+        <h3><span aria-hidden="true">🎯</span> Objetivo general</h3>
+        <p>Desarrollar en los niños la capacidad de reconocer las emociones de otras personas mediante sus expresiones faciales y comprender la importancia de la comunicación no verbal.</p>
+      </article>
+      <article class="pi-card" style="--c:#FF5F9E;--bg:#FFEFF5">
+        <h3><span aria-hidden="true">🗣️</span> Habilidad comunicativa principal</h3>
+        <p class="pi-big">Lenguaje no verbal</p>
+        <p>Lo que decimos sin palabras: la cara, la mirada y los gestos.</p>
+      </article>
+      <article class="pi-card" style="--c:#22B573;--bg:#EAFBF2">
+        <h3><span aria-hidden="true">🌱</span> Habilidades complementarias</h3>
+        <ul class="pi-list">
+          <li><span aria-hidden="true">💛</span> Empatía.</li>
+          <li><span aria-hidden="true">😊</span> Reconocimiento de emociones.</li>
+          <li><span aria-hidden="true">👀</span> Interpretación de expresiones faciales.</li>
+          <li><span aria-hidden="true">💬</span> Comprensión de situaciones comunicativas.</li>
+        </ul>
+      </article>
+      <article class="pi-card wide" style="--c:#2E9BFF;--bg:#EAF6FF">
+        <h3><span aria-hidden="true">🧭</span> Descripción del juego</h3>
+        <p>El jugador se convierte en un explorador de emociones que debe superar diferentes retos. A través de personajes, expresiones faciales y situaciones cotidianas, aprenderá a identificar emociones y a responder de manera respetuosa y empática.</p>
+      </article>
+      <article class="pi-card wide" style="--c:#FF9230;--bg:#FFF5E9">
+        <h3><span aria-hidden="true">🏆</span> Meta del juego</h3>
+        <p>Superar diez retos distribuidos en dos niveles, identificar correctamente las emociones y demostrar que comprende la importancia de reconocer y respetar los sentimientos de los demás.</p>
+        <div class="pi-levels">
+          <span><b>🔍 Nivel 1</b> Detective de emociones · 5 retos</span>
+          <span><b>🤝 Nivel 2</b> Amigos con sentimientos · 5 retos</span>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="pi-section-title"><span aria-hidden="true">💡</span> Para entender el juego</h3>
+    <div class="pi-grid">
+      <article class="pi-card" style="--c:#7B5CFF;--bg:#F3EFFF">
+        <h3><span aria-hidden="true">💬</span> ¿Qué son las habilidades comunicativas?</h3>
+        <p>Son las capacidades que nos permiten expresar ideas y sentimientos y comprender a los demás: escuchar, hablar, leer, escribir y también interpretar los gestos y señales del cuerpo.</p>
+      </article>
+      <article class="pi-card" style="--c:#FF5F9E;--bg:#FFEFF5">
+        <h3><span aria-hidden="true">🤫</span> ¿Qué es la comunicación no verbal?</h3>
+        <p>Es todo lo que comunicamos sin palabras: expresiones del rostro, mirada, gestos, postura y tono de voz. Muchas veces dice más que las palabras.</p>
+      </article>
+      <article class="pi-card" style="--c:#FF9230;--bg:#FFF5E9">
+        <h3><span aria-hidden="true">😮</span> ¿Por qué la cara transmite emociones?</h3>
+        <p>Cuando sentimos algo, los músculos de la cara se mueven de forma característica: las cejas, los ojos y la boca cambian. Estas señales son muy parecidas en todas las personas, por eso podemos “leerlas”.</p>
+      </article>
+      <article class="pi-card" style="--c:#22B573;--bg:#EAFBF2">
+        <h3><span aria-hidden="true">💛</span> ¿Cómo ayuda a la empatía?</h3>
+        <p>Para ponerse en el lugar del otro, primero hay que darse cuenta de cómo se siente. Reconocer una carita triste o asustada permite responder con respeto: escuchar, consolar, invitar o animar.</p>
+      </article>
+      <article class="pi-card wide" style="--c:#2E9BFF;--bg:#EAF6FF">
+        <h3><span aria-hidden="true">🔍</span> Guía de las caritas</h3>
+        <div class="emo-guide" id="emoGuide"></div>
+      </article>
+      <article class="pi-card wide" style="--c:#7B5CFF;--bg:#F3EFFF">
+        <h3><span aria-hidden="true">🎒</span> ¿Qué aprende el niño al jugar?</h3>
+        <ul class="pi-list">
+          <li><b>🔍 Nivel 1 – Detective de emociones:</b> identifica alegría, tristeza, enojo, sorpresa y miedo observando cejas, ojos y boca.</li>
+          <li><b>🤝 Nivel 2 – Amigos con sentimientos:</b> relaciona emociones con situaciones cotidianas y elige respuestas empáticas.</li>
+          <li><b>🌟 Aprende del error sin castigo:</b> cada equivocación recibe una pista y una explicación amable.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="pi-section-title"><span aria-hidden="true">🎙️</span> Voz de Mimo</h3>
+    <article class="pi-card" style="--c:#FF5F9E;--bg:#FFEFF5">
+      <p>Si en la carpeta <b>audio/</b> hay grabaciones con voz humana, el juego las usa. Si falta alguna, Mimo habla con la voz del dispositivo que elijas aquí (las marcadas con ⭐ suenan más naturales).</p>
+      <div class="voice-row">
+        <label for="voiceSelect"><b>Voz del dispositivo:</b></label>
+        <select id="voiceSelect"></select>
+        <button class="btn-small" id="btnTestVoice">▶ Probar voz</button>
+      </div>
+      <p class="voice-note" id="voiceNote"></p>
+    </article>
+  </div>
+  <div class="center-cta"><button class="btn btn-big btn-purple" id="btnPiBack">🏠 Volver al inicio</button></div>
 </section>
 
 <!-- ================= PANTALLA 2: INSTRUCCIONES ================= -->
@@ -160,31 +262,6 @@
   </div>
 </section>
 </main>
-
-<!-- ================= MODAL DOCENTE ================= -->
-<div class="modal" id="teacherModal" role="dialog" aria-modal="true" aria-labelledby="teacherTitle" hidden>
-  <div class="modal-box">
-    <button class="modal-close" id="btnCloseTeacher" aria-label="Cerrar">✕</button>
-    <h2 id="teacherTitle" tabindex="-1">📘 Para el docente</h2>
-    <p><b>¿Qué dice tu carita?</b> es un juego educativo dirigido a niños de 6 a 8 años. Su objetivo es enseñarles a reconocer las emociones de otras personas mediante sus expresiones faciales y comprender la importancia de la comunicación no verbal. Para jugar, deben observar las caritas, identificar las emociones y responder a diferentes situaciones cotidianas. La meta es superar diez retos y convertirse en un Explorador de emociones.</p>
-    <h3>¿Qué son las habilidades comunicativas?</h3>
-    <p>Son las capacidades que nos permiten expresar ideas y sentimientos y comprender a los demás: escuchar, hablar, leer, escribir y también interpretar los gestos y señales del cuerpo.</p>
-    <h3>¿Qué es la comunicación no verbal?</h3>
-    <p>Es todo lo que comunicamos sin palabras: expresiones del rostro, mirada, gestos, postura y tono de voz. Muchas veces dice más que las palabras.</p>
-    <h3>¿Por qué las expresiones faciales transmiten emociones?</h3>
-    <p>Cuando sentimos algo, los músculos de la cara se mueven de forma característica: las cejas, los ojos y la boca cambian. Estas señales son muy parecidas en todas las personas, por eso podemos “leerlas”.</p>
-    <div class="emo-guide" id="emoGuide"></div>
-    <h3>¿Cómo ayuda el reconocimiento de emociones a la empatía?</h3>
-    <p>Para ponerse en el lugar del otro, primero hay que darse cuenta de cómo se siente. Reconocer una carita triste o asustada permite responder con respeto: escuchar, consolar, invitar o animar.</p>
-    <h3>¿Qué aprende el niño al jugar?</h3>
-    <ul>
-      <li><b>Nivel 1 – Detective de emociones:</b> identifica alegría, tristeza, enojo, sorpresa y miedo observando cejas, ojos y boca.</li>
-      <li><b>Nivel 2 – Amigos con sentimientos:</b> relaciona emociones con situaciones cotidianas y elige respuestas empáticas.</li>
-      <li>Aprende del error sin castigo: cada equivocación recibe una pista y una explicación amable.</li>
-    </ul>
-    <div class="center-cta"><button class="btn btn-purple" id="btnCloseTeacher2">✔ CERRAR</button></div>
-  </div>
-</div>
 
 <div class="fx" id="fx" aria-hidden="true"></div>
 

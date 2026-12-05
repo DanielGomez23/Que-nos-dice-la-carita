@@ -109,7 +109,10 @@ function setMimo(mood){
   const m=$('#gameMimo'); m.innerHTML=mimoSVG(mood);
   if(mood==='cheer') restartAnim(m,'mimo-jump');
 }
-function setBubble(kind,title,text){
+let bubbleKey=null;
+const rkey = i => 'reto'+String(i+1).padStart(2,'0');
+function setBubble(kind,title,text,key){
+  bubbleKey=key||null;
   const b=$('#gameBubble');
   b.classList.remove('good','try'); if(kind) b.classList.add(kind);
   $('#bubbleTitle').textContent=title; $('#bubbleText').textContent=text;
@@ -129,13 +132,13 @@ function renderChallenge(){
     art.className='stage-art face-bg';
     art.innerHTML=faceSVG(c.emo,c.look,'face-svg',c.alt,c.hints);
     $('#stageDesc').textContent='Observa sus cejas, sus ojos y su boca.';
-    setBubble('', '🔍 ¡A investigar!', `¿Qué nos dice la carita de ${c.name}? Elige la emoción correcta.`);
+    setBubble('', '🔍 ¡A investigar!', `¿Qué nos dice la carita de ${c.name}? Elige la emoción correcta.`, rkey(i)+'-inicio');
   } else {
     $('#stageTitle').textContent=`Situación ${pos}: ${c.title}`;
     art.className='stage-art';
     art.innerHTML=`<svg viewBox="0 0 320 240" class="scene-svg" role="img" aria-label="${c.alt}">${scene(c)}</svg>`;
     $('#stageDesc').textContent=c.desc;
-    setBubble('', '💭 Piensa con el corazón', `Mira la carita de ${c.name}. ¿Cómo se siente? ¿Qué harías tú?`);
+    setBubble('', '💭 Piensa con el corazón', `Mira la carita de ${c.name}. ¿Cómo se siente? ¿Qué harías tú?`, rkey(i)+'-inicio');
   }
   setMimo('talk');
   $('#question').textContent=c.q;
@@ -171,7 +174,7 @@ function answer(k,btn){
     setMimo('cheer');
     const title = c.level===0 ? '🎉 ¡Muy bien! Has descubierto la emoción' : '🌟 ¡Excelente!';
     const extra = first ? `  +${POINTS} puntos ⭐` : '  Los puntos se ganan al primer intento, ¡pero lo lograste y aprendiste algo muy importante!';
-    setBubble('good', title, c.success + extra);
+    setBubble('good', title, c.success + extra, rkey(i)+'-correcto');
     Sound.play('correct');
     if(!REDUCED) burst(btn);
     if(first){
@@ -192,7 +195,7 @@ function answer(k,btn){
     $('#stage').classList.add('show-hint');
     setMimo('encourage');
     const text = c.level===0 ? c.hint : (c.why[k] + ' ¡Inténtalo de nuevo!');
-    setBubble('try','💪 ¡Casi lo logras! Observa nuevamente', text);
+    setBubble('try','💪 ¡Casi lo logras! Observa nuevamente', text, c.level===0 ? rkey(i)+'-pista' : rkey(i)+'-error-'+'ABC'[k]);
     Sound.play('wrong');
   }
 }
@@ -261,6 +264,9 @@ function buildStatic(){
     `<div class="orbit o4">${faceSVG('enojado','lucas')}</div>`+
     `<div class="orbit o5">${faceSVG('miedo','mateo')}</div>`;
   $('#instrMimo').innerHTML=mimoSVG('talk');
+  $('#piMimo').innerHTML=mimoSVG('happy');
+  $('#piFaces').innerHTML=[['feliz','sofia'],['triste','tomas'],['enojado','lucas'],['sorpresa','valentina'],['miedo','mateo']]
+    .map(f=>`<span>${faceSVG(f[0],f[1])}</span>`).join('');
   const guide=[['feliz','sofia','Alegría','Boca hacia arriba, ojitos sonrientes.'],
                ['triste','tomas','Tristeza','Lágrimas, boca hacia abajo.'],
                ['enojado','lucas','Enojo','Ceño fruncido, boca apretada.'],
@@ -268,19 +274,15 @@ function buildStatic(){
                ['miedo','mateo','Miedo','Cejas preocupadas, sudor, temblor.']];
   $('#emoGuide').innerHTML=guide.map(g=>`<div>${faceSVG(g[0],g[1])}<b>${g[2]}</b>${g[3]}</div>`).join('');
 }
-let lastFocus=null;
-function openTeacher(){ lastFocus=document.activeElement; $('#teacherModal').hidden=false; try{ $('#teacherTitle').focus(); }catch(e){} }
-function closeTeacher(){ $('#teacherModal').hidden=true; if(lastFocus) try{ lastFocus.focus(); }catch(e){} }
 
 function bind(){
   $('#btnStart').addEventListener('click',()=>{ Sound.play('click'); goLevels(); });
   $('#btnHow').addEventListener('click',()=>{ Sound.play('click'); goInstructions(); });
   $('#btnUnderstood').addEventListener('click',()=>{ Sound.play('click'); goLevels(); });
-  $('#btnTeacher').addEventListener('click',()=>{ Sound.play('click'); openTeacher(); });
-  $('#btnCloseTeacher').addEventListener('click',closeTeacher);
-  $('#btnCloseTeacher2').addEventListener('click',closeTeacher);
-  $('#teacherModal').addEventListener('click',e=>{ if(e.target.id==='teacherModal') closeTeacher(); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#teacherModal').hidden) closeTeacher(); });
+  /* Información del proyecto: solo navegación, no toca la partida */
+  $('#btnProjectInfo').addEventListener('click',()=>{ Sound.play('click'); show('projectInfo'); });
+  $('#btnPiBack').addEventListener('click',()=>{ Sound.play('click'); goHome(); });
+  $('#btnPiBackTop').addEventListener('click',()=>{ Sound.play('click'); goHome(); });
   $$('[data-go="home"]').forEach(b=>b.addEventListener('click',()=>{ Sound.play('click'); goHome(); }));
   $('#btnBackLevels').addEventListener('click',()=>{ Sound.play('click'); goLevels(); });
   $('#btnNext').addEventListener('click',nextChallenge);
@@ -291,14 +293,10 @@ function bind(){
   $('#btnHome').addEventListener('click',()=>{ Sound.play('click'); resetGame(); goHome(); });
 
   $('#btnSpeakInstr').addEventListener('click',()=>{
-    speak('Hola, soy Mimo. '+$$('.steps li').map(li=>li.textContent).join('. ')+'. Edad recomendada: 6 a 8 años. Meta: superar 10 retos y convertirte en un Explorador de emociones.');
+    speak('Hola, soy Mimo. '+$$('.steps li').map(li=>li.textContent).join('. ')+'. Edad recomendada: 6 a 8 años. Meta: superar 10 retos y convertirte en un Explorador de emociones.', 'instrucciones');
   });
-  $('#btnSpeakBubble').addEventListener('click',()=>speak($('#bubbleTitle').textContent+'. '+$('#bubbleText').textContent));
-  $('#btnSpeakQuestion').addEventListener('click',()=>{
-    const c=CH[state.idx];
-    const opts=c.options.map((o,k)=>(c.level===1?('Opción '+'ABC'[k]+': '):'')+o).join('. ');
-    speak((c.level===1?c.desc+' ':'')+c.q+' '+opts);
-  });
+  $('#btnSpeakBubble').addEventListener('click',()=>speak($('#bubbleTitle').textContent+'. '+$('#bubbleText').textContent, bubbleKey));
+  $('#btnSpeakQuestion').addEventListener('click',()=>speak(questionText(CH[state.idx]), rkey(state.idx)+'-pregunta'));
 
   const bm=$('#btnMusic'), bs=$('#btnSfx');
   bm.addEventListener('click',()=>{
@@ -315,8 +313,25 @@ function bind(){
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) Sound.stopMusic(); else if(Sound.music) Sound.startMusic(); });
 }
 
+function onVoicesReady(){
+  const sel=$('#voiceSelect'); if(!sel) return;
+  const best = Voice.list.length ? Voice.score(Voice.list[0]) : 0;
+  sel.innerHTML = Voice.list.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}">${Voice.score(v)>=45?'⭐ ':''}${v.name} (${v.lang})</option>`).join('')
+    || '<option value="">(Este navegador no tiene voces en español)</option>';
+  if(Voice.chosen) sel.value=Voice.chosen.voiceURI;
+  $('#voiceNote').textContent = !Voice.list.length ? 'Sin voces en español: usa grabaciones en la carpeta audio/.'
+    : best>=45 ? 'Se eligió automáticamente la voz más natural disponible.'
+    : 'Consejo: en Microsoft Edge hay voces “Natural” muy humanas (necesitan Internet). En Mac puedes descargar voces “Mejoradas” en Ajustes › Accesibilidad › Contenido leído.';
+}
+function bindVoice(){
+  $('#voiceSelect').addEventListener('change',e=>Voice.setByURI(e.target.value));
+  $('#btnTestVoice').addEventListener('click',()=>speak('¡Hola! Soy Mimo. ¿Me acompañas a descubrir lo que dicen las caritas?','bienvenida'));
+  $('#btnSpeakHome').addEventListener('click',()=>speak('¡Hola! Soy Mimo. ¿Me acompañas a descubrir lo que dicen las caritas?','bienvenida'));
+}
 buildStatic();
 bind();
+bindVoice();
+onVoicesReady();
 updateHUD();
 
 /* Interfaz mínima para pruebas automáticas (no afecta el juego) */

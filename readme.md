@@ -20,13 +20,15 @@
 que-dice-tu-carita/
 ├── index.html            → Estructura de todas las pantallas
 ├── GUIA.md               → Esta guía
+├── GUION-DE-GRABACION.md → Las 47 frases de Mimo para grabar con voz humana
+├── audio/                → Aquí van las grabaciones (.mp3 o .m4a)
 ├── css/
 │   └── estilos.css       → Diseño visual, animaciones y adaptación a celular/tableta
 └── js/                   → Se cargan en este orden:
     ├── utilidades.js     → Funciones de ayuda comunes
     ├── ilustraciones.js  → Dibujos SVG originales: caritas, Mimo, escenas y medalla
     ├── datos.js          → Los 10 retos: preguntas, respuestas, pistas y explicaciones
-    ├── sonido.js         → Efectos de sonido, música suave y lectura en voz alta
+    ├── sonido.js         → Efectos de sonido, música suave y voz de Mimo
     ├── efectos.js        → Confeti, estrellas y mensajes emergentes
     └── juego.js          → Estado, puntuación, niveles, navegación y botones
 ```
@@ -44,9 +46,9 @@ El único recurso externo es la fuente *Baloo 2* de Google Fonts: si no hay Inte
 | Elegir respuesta | Clic con el mouse o toque en la pantalla (también con teclado: Tab + Enter) |
 | Música de fondo 🎵 | Botón redondo arriba a la derecha (apagada al iniciar) |
 | Sonidos 🔊 | Botón redondo arriba a la derecha (activados, volumen suave) |
-| Escuchar 🔈 | Lee en voz alta la pregunta o el mensaje de Mimo (si el navegador lo permite) |
+| Escuchar 🔈 | Mimo lee en voz alta la pregunta o su mensaje (ver sección “Voz de Mimo”) |
 | ⬅ Niveles | Vuelve al mapa de niveles sin perder el progreso |
-| 📘 Para el docente | En la pantalla de inicio: explicación pedagógica y guía de emociones |
+| ℹ️ Información del proyecto | En la pantalla de inicio: ficha del proyecto, conceptos de la asignatura, guía de las caritas y ajuste de la voz |
 
 **Flujo:** Inicio → ¿Cómo se juega? → Elegir nivel → Nivel 1 (5 retos) → ¡Nivel superado! → Nivel 2 (5 retos) → Pantalla final.
 
@@ -57,6 +59,17 @@ El único recurso externo es la fuente *Baloo 2* de Google Fonts: si no hay Inte
 - Un reto ya resuelto no se puede volver a responder ni da puntos otra vez.
 
 > Nota de diseño: como el niño puede intentarlo hasta acertar, la puntuación premia acertar al primer intento. Así el puntaje refleja de verdad cuántas emociones reconoce, y los mensajes finales por rango (90–100, 70–89, 40–69, 0–39) tienen sentido.
+
+## 3.1 Voz de Mimo (voz humana)
+
+El juego tiene dos niveles de voz:
+
+1. **Grabaciones con voz humana (la más natural).** Si en la carpeta `audio/` hay un archivo con el nombre indicado en [GUION-DE-GRABACION.md](GUION-DE-GRABACION.md), el juego lo reproduce. Pueden grabarse con tu propia voz o la de un compañero, usando Notas de voz en el celular o QuickTime en la Mac, en formato `.m4a` o `.mp3`. No hace falta grabar todas las frases: puedes empezar por `bienvenida`, `instrucciones` y las `-correcto`.
+2. **Voz del dispositivo (respaldo automático).** Si falta una grabación, el juego elige la voz en español más natural del equipo, en este orden: voces “Natural/Neural” de Microsoft Edge, voces “Mejoradas/Premium” de Mac o iPhone, voces “Google español” de Chrome y, por último, las demás. Las voces robóticas quedan al final. Usa velocidad pausada y tono normal.
+
+En **ℹ️ Información del proyecto → Voz de Mimo** (al final de la sección) se puede cambiar la voz y probarla con **▶ Probar voz**. La elección queda guardada en ese navegador.
+
+**Recomendación para la exposición:** si no alcanzas a grabar, abre el juego en **Microsoft Edge** con Internet. Sus voces “Natural” (por ejemplo, *Salome – Colombia* o *Dalia – México*) suenan muy humanas. Sin Internet, el juego usa las voces instaladas.
 
 ## 4. Funcionalidades implementadas
 
@@ -72,7 +85,8 @@ El único recurso externo es la fuente *Baloo 2* de Google Fonts: si no hay Inte
 - ✅ Pantalla de nivel superado con estrellas
 - ✅ Pantalla final: Mimo celebrando, medalla, confeti, puntaje sobre 100, número de respuestas correctas, mensaje según el puntaje y mensaje educativo
 - ✅ **VOLVER A JUGAR** e **IR AL INICIO**, que reinician los puntos, los retos y el progreso
-- ✅ Panel “Para el docente” con los conceptos de la asignatura
+- ✅ Sección **Información del proyecto** (botón ℹ️ en la pantalla de inicio): ficha del proyecto (asignatura, público, objetivo, habilidades, modalidad, descripción y meta), “Para entender el juego” (conceptos de la asignatura, guía de las caritas y qué aprende el niño) y “Voz de Mimo”, con el botón “Volver al inicio”. No altera la partida en curso.
+- ✅ Voz de Mimo: grabaciones humanas opcionales, selección automática de la voz más natural y un selector de voz en “Información del proyecto”
 - ✅ Accesibilidad: botones grandes, sin temporizadores, ✔/✖ y textos además del color, lectura en voz alta, navegación con teclado y respeto por “reducir movimiento”
 - ✅ Diseño adaptable a computador, tableta y celular, y funcionamiento sin Internet
 
@@ -97,7 +111,7 @@ El único recurso externo es la fuente *Baloo 2* de Google Fonts: si no hay Inte
 4. **Nivel 1** (1–2 min): responder **mal a propósito** un reto para mostrar la pista visual (círculos naranjas) y el mensaje amable; luego acertar y mostrar la celebración y la explicación.
 5. **Nivel 2** (1–2 min): mostrar una situación, por ejemplo “La niña solitaria”, y la explicación de por qué invitarla es la respuesta empática.
 6. **Pantalla final** (30 s): el puntaje, el mensaje y el botón **VOLVER A JUGAR**.
-7. **Para el docente** (opcional): mostrar la guía de emociones.
+7. **Información del proyecto** (opcional): mostrar la ficha, los conceptos y la guía de las caritas para responder preguntas del docente.
 
 ### Cierre
 > “Las caritas también hablan. Cuando aprendemos a observarlas, comprendemos mejor a los demás y podemos responder con respeto y empatía.”
@@ -105,4 +119,5 @@ El único recurso externo es la fuente *Baloo 2* de Google Fonts: si no hay Inte
 ### Consejos
 - Prueba el juego en el computador de la exposición antes de la clase.
 - Si vas a usar los sonidos, revisa el volumen del proyector. La música empieza apagada.
+- Prueba la voz en **Información del proyecto → ▶ Probar voz** en el computador de la exposición.
 - Para repetir la demostración desde cero, usa **IR AL INICIO** o recarga la página (F5).

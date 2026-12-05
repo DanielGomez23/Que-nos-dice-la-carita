@@ -84,3 +84,13 @@ const LEVELS = [
 const TOTAL = CH.length; // 10
 const POINTS = 10;
 
+
+/* Texto natural de la pregunta para leer en voz alta (y para el guion de grabación) */
+function questionText(c){
+  const o = c.options.map(x=>x.replace(/[“”.]/g,'').trim());
+  if(c.level===0){
+    const low = o.map(x=>x.toLowerCase());
+    return `${c.q} ¿${o[0]}, ${low.slice(1,-1).join(', ')} o ${low[low.length-1]}?`;
+  }
+  return `${c.desc} ${c.q} ` + o.map((x,j)=>`Opción ${'ABC'[j]}: ${x}.`).join(' ');
+}
