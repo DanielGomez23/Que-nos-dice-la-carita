@@ -1,6 +1,6 @@
 # ¿Qué dice tu carita? — Guía del proyecto
 
-**Asignatura:** Habilidades Comunicativas 1 · **Público:** niños de 6 a 8 años · **Modalidad:** individual · **Idioma:** español
+**Público:** niños de 6 a 8 años · **Idioma:** español
 
 ---
 
@@ -48,7 +48,7 @@ El único recurso externo es la fuente *Baloo 2* de Google Fonts: si no hay Inte
 | Sonidos 🔊 | Botón redondo arriba a la derecha (activados, volumen suave) |
 | Escuchar 🔈 | Mimo lee en voz alta la pregunta o su mensaje (ver sección “Voz de Mimo”) |
 | ⬅ Niveles | Vuelve al mapa de niveles sin perder el progreso |
-| ℹ️ Información del proyecto | En la pantalla de inicio: ficha del proyecto, conceptos de la asignatura, guía de las caritas y ajuste de la voz |
+| ℹ️ Información del proyecto | En la pantalla de inicio: ficha del proyecto, guía de las caritas y ajuste de la voz |
 
 **Flujo:** Inicio → ¿Cómo se juega? → Elegir nivel → Nivel 1 (5 retos) → ¡Nivel superado! → Nivel 2 (5 retos) → Pantalla final.
 
@@ -85,7 +85,7 @@ En **ℹ️ Información del proyecto → Voz de Mimo** (al final de la sección
 - ✅ Pantalla de nivel superado con estrellas
 - ✅ Pantalla final: Mimo celebrando, medalla, confeti, puntaje sobre 100, número de respuestas correctas, mensaje según el puntaje y mensaje educativo
 - ✅ **VOLVER A JUGAR** e **IR AL INICIO**, que reinician los puntos, los retos y el progreso
-- ✅ Sección **Información del proyecto** (botón ℹ️ en la pantalla de inicio): ficha del proyecto (asignatura, público, objetivo, habilidades, modalidad, descripción y meta), “Para entender el juego” (conceptos de la asignatura, guía de las caritas y qué aprende el niño) y “Voz de Mimo”, con el botón “Volver al inicio”. No altera la partida en curso.
+- ✅ Sección **Información del proyecto** (botón ℹ️ en la pantalla de inicio): ficha del proyecto (público, objetivo, habilidades, descripción y meta), “Para entender el juego” (guía de las caritas y qué aprende el niño) y “Voz de Mimo”, con el botón “Volver al inicio”. No altera la partida en curso.
 - ✅ Voz de Mimo: grabaciones humanas opcionales, selección automática de la voz más natural y un selector de voz en “Información del proyecto”
 - ✅ Accesibilidad: botones grandes, sin temporizadores, ✔/✖ y textos además del color, lectura en voz alta, navegación con teclado y respeto por “reducir movimiento”
 - ✅ Diseño adaptable a computador, tableta y celular, y funcionamiento sin Internet
